@@ -1,0 +1,55 @@
+<main class="public-page">
+  <section class="booking-shell">
+    <div class="business-heading">
+      <span>Online booking</span>
+      <h1>{{ profile()?.business?.name || 'Schedule' }}</h1>
+      @if (profile()?.business?.address) {
+        <p>{{ profile()?.business?.address }}</p>
+      }
+    </div>
+
+    <form class="booking-form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Your name</mat-label>
+        <input matInput required [(ngModel)]="form.client_name" name="publicClientName" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>WhatsApp</mat-label>
+        <input matInput required [(ngModel)]="form.client_phone" name="publicClientPhone" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Professional</mat-label>
+        <mat-select required [(ngModel)]="form.professional" name="publicProfessional">
+          @for (professional of profile()?.professionals || []; track professional.id) {
+            <mat-option [value]="professional.id">{{ professional.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Service</mat-label>
+        <mat-select required [(ngModel)]="form.service" name="publicService">
+          @for (service of profile()?.services || []; track service.id) {
+            <mat-option [value]="service.id"
+              >{{ service.name }} · {{ service.price | currency: 'BRL' }}</mat-option
+            >
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Time</mat-label>
+        <input
+          matInput
+          required
+          type="datetime-local"
+          [(ngModel)]="form.starts_at"
+          name="publicStartsAt"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Notes</mat-label>
+        <textarea matInput rows="3" [(ngModel)]="form.notes" name="publicNotes"></textarea>
+      </mat-form-field>
+      <button mat-flat-button color="primary" [disabled]="loading()">Book</button>
+    </form>
+  </section>
+</main>

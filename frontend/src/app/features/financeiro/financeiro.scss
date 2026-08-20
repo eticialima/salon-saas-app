@@ -1,0 +1,74 @@
+.workspace {
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.filters-panel,
+.finance-grid {
+  min-width: 0;
+}
+
+.finance-grid,
+.summary-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+}
+
+.panel-header {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.metric-card {
+  background: #fff;
+  border: 1px solid #dde4ea;
+  border-radius: 8px;
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+}
+
+.metric-card small {
+  color: #63717d;
+}
+
+.metric-card strong {
+  font-size: 24px;
+}
+
+.metric-card.accent {
+  border-color: #9dcfc1;
+}
+
+.data-table {
+  width: 100%;
+}
+
+@media print {
+  mat-toolbar,
+  mat-tab-header,
+  form,
+  .actions {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+
+@media (max-width: 960px) {
+  .finance-grid,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

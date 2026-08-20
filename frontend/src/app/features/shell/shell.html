@@ -1,0 +1,158 @@
+<mat-toolbar class="topbar">
+  <div class="brand">
+    <span class="brand-mark">SB</span>
+    <span>Studio SaaS</span>
+  </div>
+  <span class="spacer"></span>
+  @if (auth.isAuthenticated()) {
+    <mat-form-field appearance="outline" class="business-select">
+      <mat-label>Business</mat-label>
+      <mat-select
+        [ngModel]="store.businessId()"
+        (ngModelChange)="store.businessId.set($event); store.refreshAll()"
+      >
+        @for (business of store.businesses(); track business.id) {
+          <mat-option [value]="business.id">{{ business.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <button mat-button type="button" (click)="logout()">Sign out</button>
+  }
+</mat-toolbar>
+
+@if (store.loading()) {
+  <mat-progress-bar mode="indeterminate" />
+}
+
+@if (!auth.isAuthenticated()) {
+  <main class="auth-shell">
+    <form class="page-panel auth-panel" (ngSubmit)="login()">
+      <h2>Sign in</h2>
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <input matInput required type="email" [(ngModel)]="loginForm.email" name="loginEmail" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          required
+          type="password"
+          [(ngModel)]="loginForm.password"
+          name="loginPassword"
+        />
+      </mat-form-field>
+      <button mat-flat-button color="primary">Sign in</button>
+    </form>
+
+    <form class="page-panel auth-panel" (ngSubmit)="registerBusiness()">
+      <h2>Create business</h2>
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Your name</mat-label>
+          <input matInput required [(ngModel)]="registerForm.owner_name" name="ownerName" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>E-mail</mat-label>
+          <input
+            matInput
+            required
+            type="email"
+            [(ngModel)]="registerForm.email"
+            name="registerEmail"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            required
+            type="password"
+            [(ngModel)]="registerForm.password"
+            name="registerPassword"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Business</mat-label>
+          <input
+            matInput
+            required
+            [(ngModel)]="registerForm.business_name"
+            name="registerBusiness"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>WhatsApp</mat-label>
+          <input matInput [(ngModel)]="registerForm.phone" name="registerPhone" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Address</mat-label>
+          <input matInput [(ngModel)]="registerForm.address" name="registerAddress" />
+        </mat-form-field>
+      </div>
+      <button mat-flat-button color="primary">Create and sign in</button>
+    </form>
+  </main>
+} @else {
+  <main class="shell">
+    <section class="summary-band">
+      <div>
+        <p class="eyebrow">Today's operation</p>
+        <h1>{{ store.dashboard()?.business?.name || 'Salon/Barbershop' }}</h1>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span>{{ store.dashboard()?.today_appointments || 0 }}</span>
+          <small>today</small>
+        </div>
+        <div class="metric">
+          <span>{{ store.dashboard()?.clients || 0 }}</span>
+          <small>clients</small>
+        </div>
+        <div class="metric">
+          @if (store.canManageFinance()) {
+            <span>{{
+              store.dashboard()?.monthly_revenue || 0
+                | currency: 'BRL' : 'symbol' : '1.2-2' : 'pt-BR'
+            }}</span>
+            <small>monthly revenue</small>
+          } @else {
+            <span>{{ store.currentRole() || 'perfil' }}</span>
+            <small>access</small>
+          }
+        </div>
+        <div class="metric accent">
+          <span>{{ store.dashboard()?.open_appointments || 0 }}</span>
+          <small>open</small>
+        </div>
+      </div>
+    </section>
+
+    <mat-tab-group animationDuration="160ms" mat-stretch-tabs="false">
+      <mat-tab label="Schedule">
+        <app-agenda />
+      </mat-tab>
+      <mat-tab label="Clients">
+        <app-clientes />
+      </mat-tab>
+      <mat-tab label="Communication">
+        <app-comunicacao />
+      </mat-tab>
+      @if (store.canManageSettings()) {
+        <mat-tab label="Settings">
+          <app-cadastros />
+        </mat-tab>
+      }
+      @if (store.canManageFinance()) {
+        <mat-tab label="Finance">
+          <app-financeiro />
+        </mat-tab>
+      }
+      @if (store.canManageSaas()) {
+        <mat-tab label="SaaS">
+          <app-saas />
+        </mat-tab>
+      }
+    </mat-tab-group>
+  </main>
+}

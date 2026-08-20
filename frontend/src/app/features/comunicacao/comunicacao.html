@@ -1,0 +1,117 @@
+<section class="workspace communication-grid">
+  @if (store.canManageSettings()) {
+    <form class="page-panel" (ngSubmit)="saveTemplate()">
+      <div class="panel-header">
+        <h2>Templates</h2>
+        <button mat-button type="button" (click)="newTemplate()">Novo</button>
+      </div>
+      <mat-form-field appearance="outline">
+        <mat-label>Tipo</mat-label>
+        <mat-select required [(ngModel)]="templateForm.kind" name="templateKind">
+          <mat-option value="confirmation">Confirmation</mat-option>
+          <mat-option value="reminder">Reminder</mat-option>
+          <mat-option value="reschedule">Reschedule</mat-option>
+          <mat-option value="aftercare">Aftercare</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput required [(ngModel)]="templateForm.title" name="templateTitle" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Message</mat-label>
+        <textarea
+          matInput
+          required
+          rows="8"
+          [(ngModel)]="templateForm.body"
+          name="templateBody"
+        ></textarea>
+      </mat-form-field>
+      <button mat-flat-button color="primary">Save template</button>
+      <div class="template-list">
+        @for (template of store.templates(); track template.id) {
+          <button mat-button type="button" (click)="editTemplate(template)">
+            {{ template.title }}
+          </button>
+        }
+      </div>
+    </form>
+  }
+
+  <form class="page-panel" (ngSubmit)="simulateSend()">
+    <h2>{{ store.canOperateAgenda() ? 'Mock send' : 'Preview' }}</h2>
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Appointment</mat-label>
+        <mat-select required [(ngModel)]="messageForm.appointment" name="messageAppointment">
+          @for (appointment of store.appointments(); track appointment.id) {
+            <mat-option [value]="appointment.id"
+              >{{ appointment.client_name }} ·
+              {{ appointment.starts_at | date: 'dd/MM HH:mm' }}</mat-option
+            >
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Template</mat-label>
+        <mat-select required [(ngModel)]="messageForm.template" name="messageTemplate">
+          @for (template of store.templates(); track template.id) {
+            <mat-option [value]="template.id">{{ template.title }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Channel</mat-label>
+        <mat-select required [(ngModel)]="messageForm.channel" name="messageChannel">
+          <mat-option value="whatsapp">WhatsApp</mat-option>
+          <mat-option value="email">E-mail</mat-option>
+          <mat-option value="sms">SMS</mat-option>
+          <mat-option value="manual">Manual</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <div class="preview-action">
+        <button mat-stroked-button type="button" (click)="buildPreview()">Preview</button>
+      </div>
+    </div>
+    <mat-form-field appearance="outline">
+      <mat-label>Recipient</mat-label>
+      <input matInput [(ngModel)]="messageForm.recipient" name="messageRecipient" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Subject</mat-label>
+      <input matInput [(ngModel)]="messageForm.subject" name="messageSubject" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Rendered message</mat-label>
+      <textarea matInput rows="8" [(ngModel)]="messageForm.body" name="messageBody"></textarea>
+    </mat-form-field>
+    @if (store.canOperateAgenda()) {
+      <button mat-flat-button color="primary">Simulate send</button>
+    }
+  </form>
+
+  <div class="page-panel log-panel">
+    <h2>Communication history</h2>
+    <table mat-table [dataSource]="store.messageLogs()" class="data-table">
+      <ng-container matColumnDef="created_at">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let item">{{ item.created_at | date: 'dd/MM HH:mm' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="channel">
+        <th mat-header-cell *matHeaderCellDef>Channel</th>
+        <td mat-cell *matCellDef="let item">{{ channelLabel(item.channel) }}</td>
+      </ng-container>
+      <ng-container matColumnDef="client">
+        <th mat-header-cell *matHeaderCellDef>Client</th>
+        <td mat-cell *matCellDef="let item">{{ item.client_name }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let item">{{ item.status }}</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="logColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: logColumns"></tr>
+    </table>
+  </div>
+</section>

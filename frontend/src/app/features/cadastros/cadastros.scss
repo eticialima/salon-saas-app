@@ -1,0 +1,30 @@
+.workspace {
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.admin-grid {
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+}
+
+.blocks-panel {
+  grid-column: 1 / -1;
+}
+
+.public-link {
+  background: #eef6f4;
+  border: 1px solid #cfe4dc;
+  border-radius: 8px;
+  color: #285a4d;
+  font-size: 13px;
+  margin: 0;
+  overflow-wrap: anywhere;
+  padding: 10px;
+}
+
+@media (max-width: 860px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,300 @@
+.workspace {
+  align-items: start;
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.two-columns {
+  grid-template-columns: minmax(320px, 0.8fr) minmax(480px, 1.2fr);
+}
+
+.readonly-agenda {
+  grid-template-columns: 1fr;
+}
+
+.agenda-panel {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-header {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.filters {
+  display: flex;
+  gap: 12px;
+  max-width: 520px;
+  width: 100%;
+}
+
+full-calendar {
+  display: block;
+  min-height: 620px;
+}
+
+.appointment-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.professional-board {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin-top: 16px;
+}
+
+.professional-column {
+  background: #f7faf9;
+  border: 1px solid #dbe5e0;
+  border-radius: 8px;
+  min-width: 0;
+  padding: 10px;
+}
+
+.professional-column h3 {
+  color: #25323b;
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.mini-appointment {
+  background: #fff;
+  border: 1px solid #d8e0e7;
+  border-radius: 8px;
+  cursor: pointer;
+  display: grid;
+  gap: 3px;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+.mini-appointment:hover {
+  border-color: #79b7aa;
+  box-shadow: 0 3px 10px rgba(29, 37, 45, 0.08);
+}
+
+.mini-appointment span,
+.mini-appointment small,
+.empty-column {
+  color: #5a6671;
+}
+
+.appointment-card {
+  align-items: center;
+  border: 1px solid #d8e0e7;
+  border-radius: 8px;
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 72px 1fr auto;
+  min-height: 86px;
+  padding: 12px;
+}
+
+.time-block {
+  background: #eef7f4;
+  border-radius: 8px;
+  color: #17624f;
+  padding: 10px;
+  text-align: center;
+}
+
+.time-block strong,
+.time-block small {
+  display: block;
+}
+
+.line {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.appointment-main p {
+  color: #55616d;
+  margin: 0 0 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+mat-chip.scheduled {
+  background: #eaf1f8;
+}
+
+mat-chip.confirmed {
+  background: #dff4ed;
+}
+
+mat-chip.completed {
+  background: #d7ecff;
+}
+
+mat-chip.missed,
+mat-chip.cancelled {
+  background: #f7ded9;
+}
+
+mat-chip.pending {
+  background: #fff2cb;
+}
+
+mat-chip.partial {
+  background: #eaf1f8;
+}
+
+mat-chip.paid {
+  background: #dff4ed;
+}
+
+mat-chip.refunded {
+  background: #ece3f8;
+}
+
+:host ::ng-deep .fc {
+  --fc-border-color: #d8e0e7;
+  --fc-event-bg-color: #2d7366;
+  --fc-event-border-color: #2d7366;
+  --fc-button-bg-color: #2d7366;
+  --fc-button-border-color: #2d7366;
+  --fc-button-hover-bg-color: #245e53;
+  --fc-button-hover-border-color: #245e53;
+  --fc-button-active-bg-color: #1f5148;
+  --fc-button-active-border-color: #1f5148;
+  --fc-neutral-bg-color: #f6f8fa;
+  --fc-page-bg-color: #fff;
+  font-size: 13px;
+}
+
+:host ::ng-deep .fc .fc-toolbar {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:host ::ng-deep .fc .fc-toolbar-title {
+  color: #1d252d;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+:host ::ng-deep .fc .fc-button {
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1.2;
+  min-height: 34px;
+  padding: 8px 10px;
+  text-transform: none;
+}
+
+:host ::ng-deep .fc .fc-button-primary:not(:disabled).fc-button-active,
+:host ::ng-deep .fc .fc-button-primary:not(:disabled):active {
+  background: #1f5148;
+  border-color: #1f5148;
+}
+
+:host ::ng-deep .fc .fc-scrollgrid {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell {
+  background: #f6f8fa;
+  color: #42505a;
+  font-weight: 600;
+}
+
+:host ::ng-deep .fc .fc-timegrid-slot {
+  height: 38px;
+}
+
+:host ::ng-deep .fc .fc-day-today {
+  background: #eef8f5;
+}
+
+:host ::ng-deep .fc-event {
+  border-radius: 6px;
+  cursor: move;
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 3px 5px;
+}
+
+:host ::ng-deep .fc-event.status-scheduled {
+  background: #497da5;
+  border-color: #497da5;
+}
+
+:host ::ng-deep .fc-event.status-confirmed {
+  background: #2d7366;
+  border-color: #2d7366;
+}
+
+:host ::ng-deep .fc-event.status-completed {
+  background: #365f8f;
+  border-color: #365f8f;
+}
+
+:host ::ng-deep .fc-event.status-cancelled,
+:host ::ng-deep .fc-event.status-missed {
+  background: #a65046;
+  border-color: #a65046;
+}
+
+.empty {
+  color: #6b7580;
+  padding: 16px 0;
+}
+
+@media (max-width: 960px) {
+  .two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .filters,
+  .panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  full-calendar {
+    min-height: 540px;
+  }
+
+  :host ::ng-deep .fc .fc-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  :host ::ng-deep .fc .fc-toolbar-chunk {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .appointment-card {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  :host ::ng-deep .fc {
+    font-size: 12px;
+  }
+}

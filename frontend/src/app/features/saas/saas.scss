@@ -1,0 +1,36 @@
+.workspace {
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.current-plan {
+  align-items: baseline;
+  display: flex;
+  gap: 12px;
+}
+
+.current-plan strong {
+  font-size: 24px;
+}
+
+.current-plan span,
+.plan-card p {
+  color: #5d6975;
+}
+
+.plan-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.data-table {
+  width: 100%;
+}

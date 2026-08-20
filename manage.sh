@@ -1,0 +1,1 @@
+docker exec -it salaobeleza-backend-1 python manage.py $@

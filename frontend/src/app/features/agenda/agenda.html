@@ -1,0 +1,183 @@
+<section class="workspace two-columns" [class.readonly-agenda]="!store.canOperateAgenda()">
+  @if (store.canOperateAgenda()) {
+    <form class="page-panel" (ngSubmit)="createAppointment()">
+      <h2>New appointment</h2>
+      <div class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Client</mat-label>
+          <mat-select required [(ngModel)]="appointmentForm.client" name="appointmentClient">
+            @for (client of store.clients(); track client.id) {
+              <mat-option [value]="client.id">{{ client.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Professional</mat-label>
+          <mat-select
+            required
+            [(ngModel)]="appointmentForm.professional"
+            name="appointmentProfessional"
+          >
+            @for (professional of store.professionals(); track professional.id) {
+              <mat-option [value]="professional.id">{{ professional.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Services</mat-label>
+          <mat-select
+            required
+            multiple
+            [(ngModel)]="appointmentForm.services"
+            name="appointmentServices"
+          >
+            @for (service of store.services(); track service.id) {
+              <mat-option [value]="service.id"
+                >{{ service.name }} - {{ service.price | currency: 'BRL' }}</mat-option
+              >
+            }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Start</mat-label>
+          <input
+            matInput
+            required
+            type="datetime-local"
+            [(ngModel)]="appointmentForm.starts_at"
+            name="startsAt"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="wide">
+          <mat-label>Notes</mat-label>
+          <input matInput [(ngModel)]="appointmentForm.notes" name="appointmentNotes" />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Repeats</mat-label>
+          <input
+            matInput
+            type="number"
+            min="1"
+            max="24"
+            [(ngModel)]="appointmentForm.recurrence_count"
+            name="recurrenceCount"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Interval in days</mat-label>
+          <input
+            matInput
+            type="number"
+            min="1"
+            max="365"
+            [(ngModel)]="appointmentForm.recurrence_interval_days"
+            name="recurrenceInterval"
+          />
+        </mat-form-field>
+      </div>
+      <button mat-flat-button color="primary">Book</button>
+    </form>
+  }
+
+  <div class="page-panel agenda-panel">
+    <div class="panel-header">
+      <h2>Schedule</h2>
+      <div class="filters">
+        <mat-form-field appearance="outline">
+          <mat-label>Date</mat-label>
+          <input
+            matInput
+            type="date"
+            [ngModel]="store.agendaDate()"
+            (ngModelChange)="store.agendaDate.set($event); store.refreshAppointments()"
+            name="agendaDate"
+          />
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Professional</mat-label>
+          <mat-select
+            [ngModel]="store.professionalFilter()"
+            (ngModelChange)="store.professionalFilter.set($event); store.refreshAppointments()"
+            name="professionalFilter"
+          >
+            <mat-option [value]="''">All</mat-option>
+            @for (professional of store.professionals(); track professional.id) {
+              <mat-option [value]="professional.id">{{ professional.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <full-calendar [options]="calendarOptions"></full-calendar>
+
+    <section class="professional-board">
+      @for (professional of store.professionals(); track professional.id) {
+        <div class="professional-column">
+          <h3>{{ professional.name }}</h3>
+          @for (item of appointmentsByProfessional(professional.id); track item.id) {
+            <article class="mini-appointment" (click)="selectedAppointment.set(item)">
+              <strong
+                >{{ item.starts_at | date: 'HH:mm' }} - {{ item.ends_at | date: 'HH:mm' }}</strong
+              >
+              <span>{{ item.client_name }}</span>
+              <small>{{ serviceText(item) }}</small>
+            </article>
+          } @empty {
+            <small class="empty-column">No appointments</small>
+          }
+        </div>
+      }
+    </section>
+
+    <div class="appointment-list">
+      @for (item of store.appointments(); track item.id) {
+        <article class="appointment-card">
+          <div class="time-block">
+            <strong>{{ item.starts_at | date: 'HH:mm' }}</strong>
+            <small>{{ item.ends_at | date: 'HH:mm' }}</small>
+          </div>
+          <div class="appointment-main">
+            <div class="line">
+              <b>{{ item.client_name }}</b>
+              <mat-chip [ngClass]="item.status">{{ statusLabel(item.status) }}</mat-chip>
+              <mat-chip [ngClass]="item.payment_status">{{
+                paymentLabel(item.payment_status)
+              }}</mat-chip>
+            </div>
+            <p>{{ serviceText(item) }} com {{ item.professional_name }}</p>
+            @if (item.notes) {
+              <small>{{ item.notes }}</small>
+            }
+          </div>
+          @if (store.canOperateAgenda()) {
+            <div class="actions">
+              <button
+                mat-button
+                [matMenuTriggerFor]="whatsMenu"
+                (click)="selectedAppointment.set(item)"
+              >
+                WhatsApp
+              </button>
+              <button mat-button (click)="updateStatus(item, 'confirmed')">Confirm</button>
+              <button mat-button (click)="updatePaymentStatus(item, 'pending')">Pending</button>
+              <button mat-button (click)="updatePaymentStatus(item, 'paid')">Paid</button>
+              <button mat-button (click)="completeAppointment(item)">Complete</button>
+              <button mat-button color="warn" (click)="updateStatus(item, 'cancelled')">
+                Cancel
+              </button>
+            </div>
+          }
+        </article>
+      } @empty {
+        <p class="empty">No appointments found.</p>
+      }
+    </div>
+  </div>
+</section>
+
+<mat-menu #whatsMenu="matMenu">
+  @for (template of store.templates(); track template.id) {
+    <a mat-menu-item target="_blank" [href]="whatsAppLink(template)">{{ template.title }}</a>
+  }
+</mat-menu>

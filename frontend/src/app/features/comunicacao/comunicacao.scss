@@ -1,0 +1,41 @@
+.workspace {
+  display: grid;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.communication-grid {
+  grid-template-columns: minmax(320px, 0.8fr) minmax(480px, 1.2fr);
+}
+
+.panel-header {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.template-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preview-action {
+  align-items: center;
+  display: flex;
+  min-height: 48px;
+}
+
+.log-panel {
+  grid-column: 1 / -1;
+}
+
+.data-table {
+  width: 100%;
+}
+
+@media (max-width: 960px) {
+  .communication-grid {
+    grid-template-columns: 1fr;
+  }
+}

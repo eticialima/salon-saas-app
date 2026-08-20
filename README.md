@@ -4,6 +4,9 @@ MVP for a SaaS management system for salons, beauty studios, and barbershops.
 
 The initial goal is to organize daily operations with scheduling, clients, services, manual WhatsApp communication, and basic finance.
 
+![preview](src/preview.png)
+
+
 ## Stack
 
 - Backend: Django + Django REST Framework
@@ -110,9 +113,4 @@ backend/
 frontend/
   src/app/core/         API, store, and models
   src/app/features/     application screens
-  src/app/shared/       shared helpers
-```
-
-## Current Status
-
-Functional local development base with authentication, role-based access, mock subscription, business data isolation, public booking, communication mocks, and finance reports. It still does not include official WhatsApp, email, or real billing integrations.
+  src/app/shared/       shared helpers 

@@ -1,0 +1,67 @@
+<section class="workspace">
+  <div class="page-panel">
+    <h2>Current plan</h2>
+    <div class="current-plan">
+      <strong>{{ store.dashboard()?.business?.plan_name || 'No plan' }}</strong>
+      <span>{{ store.dashboard()?.business?.subscription_status || 'no subscription' }}</span>
+    </div>
+  </div>
+
+  <div class="plan-grid">
+    @for (plan of plans(); track plan.id) {
+      <article class="page-panel plan-card">
+        <h2>{{ plan.name }}</h2>
+        <strong>{{ plan.monthly_price | currency: 'BRL' }}/month</strong>
+        <p>
+          {{ plan.max_team }} members · {{ plan.max_clients }} clients ·
+          {{ plan.max_appointments_per_month }} appointments/month
+        </p>
+        <div class="actions">
+          <button mat-stroked-button type="button" (click)="checkout('mock', plan.code)">
+            Mock
+          </button>
+          <button mat-stroked-button type="button" (click)="checkout('mercado_pago', plan.code)">
+            Mercado Pago
+          </button>
+          <button mat-stroked-button type="button" (click)="checkout('stripe', plan.code)">
+            Stripe
+          </button>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (auth.user()?.is_staff) {
+    <div class="page-panel">
+      <h2>Internal support</h2>
+      <table mat-table [dataSource]="support()" class="data-table">
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef>Business</th>
+          <td mat-cell *matCellDef="let item">{{ item.name }}</td>
+        </ng-container>
+        <ng-container matColumnDef="plan">
+          <th mat-header-cell *matHeaderCellDef>Plan</th>
+          <td mat-cell *matCellDef="let item">{{ item.plan }}</td>
+        </ng-container>
+        <ng-container matColumnDef="subscription_status">
+          <th mat-header-cell *matHeaderCellDef>Status</th>
+          <td mat-cell *matCellDef="let item">{{ item.subscription_status }}</td>
+        </ng-container>
+        <ng-container matColumnDef="team_count">
+          <th mat-header-cell *matHeaderCellDef>Team</th>
+          <td mat-cell *matCellDef="let item">{{ item.team_count }}</td>
+        </ng-container>
+        <ng-container matColumnDef="clients_count">
+          <th mat-header-cell *matHeaderCellDef>Clients</th>
+          <td mat-cell *matCellDef="let item">{{ item.clients_count }}</td>
+        </ng-container>
+        <ng-container matColumnDef="appointments_count">
+          <th mat-header-cell *matHeaderCellDef>Schedule</th>
+          <td mat-cell *matCellDef="let item">{{ item.appointments_count }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="supportColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: supportColumns"></tr>
+      </table>
+    </div>
+  }
+</section>

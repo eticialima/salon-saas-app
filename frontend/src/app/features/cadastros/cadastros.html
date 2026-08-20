@@ -1,0 +1,163 @@
+<section class="workspace admin-grid">
+  <form class="page-panel" (ngSubmit)="createBusiness()">
+    <h2>New business</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput required [(ngModel)]="businessForm.name" name="businessName" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>WhatsApp</mat-label>
+      <input matInput [(ngModel)]="businessForm.phone" name="businessPhone" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Address</mat-label>
+      <input matInput [(ngModel)]="businessForm.address" name="businessAddress" />
+    </mat-form-field>
+    <button mat-flat-button color="primary">Create business</button>
+    @if (publicBookingUrl()) {
+      <p class="public-link">{{ publicBookingUrl() }}</p>
+    }
+  </form>
+
+  <form class="page-panel" (ngSubmit)="createTeamMember()">
+    <h2>Team and permissions</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput required [(ngModel)]="teamForm.name" name="teamName" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>E-mail</mat-label>
+      <input matInput required type="email" [(ngModel)]="teamForm.email" name="teamEmail" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Role</mat-label>
+      <mat-select required [(ngModel)]="teamForm.role" name="teamRole">
+        <mat-option value="owner">Owner</mat-option>
+        <mat-option value="reception">Reception</mat-option>
+        <mat-option value="professional">Professional</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <button mat-flat-button color="primary">Add role</button>
+    <mat-list>
+      @for (member of store.team(); track member.id) {
+        <mat-list-item>{{ member.name }} · {{ roleLabel(member.role) }}</mat-list-item>
+      }
+    </mat-list>
+  </form>
+
+  <form class="page-panel" (ngSubmit)="createProfessional()">
+    <h2>Professional</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput required [(ngModel)]="professionalForm.name" name="professionalName" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Specialty</mat-label>
+      <input matInput [(ngModel)]="professionalForm.specialty" name="professionalSpecialty" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Commission %</mat-label>
+      <input
+        matInput
+        type="number"
+        [(ngModel)]="professionalForm.commission_rate"
+        name="commission"
+      />
+    </mat-form-field>
+    <button mat-flat-button color="primary">Add</button>
+    <mat-list>
+      @for (professional of store.professionals(); track professional.id) {
+        <mat-list-item
+          >{{ professional.name }} · {{ professional.specialty || 'General' }}</mat-list-item
+        >
+      }
+    </mat-list>
+  </form>
+
+  <form class="page-panel" (ngSubmit)="createService()">
+    <h2>Service</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput required [(ngModel)]="serviceForm.name" name="serviceName" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Duration in minutes</mat-label>
+      <input
+        matInput
+        required
+        type="number"
+        [(ngModel)]="serviceForm.duration_minutes"
+        name="duration"
+      />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Price</mat-label>
+      <input matInput required type="number" [(ngModel)]="serviceForm.price" name="price" />
+    </mat-form-field>
+    <button mat-flat-button color="primary">Add</button>
+    <mat-list>
+      @for (service of store.services(); track service.id) {
+        <mat-list-item
+          >{{ service.name }} · {{ service.duration_minutes }}min ·
+          {{ service.price | currency: 'BRL' }}</mat-list-item
+        >
+      }
+    </mat-list>
+  </form>
+
+  <form class="page-panel blocks-panel" (ngSubmit)="createAvailabilityBlock()">
+    <h2>Schedule blocks</h2>
+    <div class="form-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>Title</mat-label>
+        <input matInput required [(ngModel)]="blockForm.title" name="blockTitle" />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Type</mat-label>
+        <mat-select required [(ngModel)]="blockForm.block_type" name="blockType">
+          <mat-option value="time_off">Block</mat-option>
+          <mat-option value="holiday">Holiday</mat-option>
+          <mat-option value="lunch">Lunch</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Professional</mat-label>
+        <mat-select [(ngModel)]="blockForm.professional" name="blockProfessional">
+          <mat-option [value]="null">All</mat-option>
+          @for (professional of store.professionals(); track professional.id) {
+            <mat-option [value]="professional.id">{{ professional.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Start</mat-label>
+        <input
+          matInput
+          required
+          type="datetime-local"
+          [(ngModel)]="blockForm.starts_at"
+          name="blockStartsAt"
+        />
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>End</mat-label>
+        <input
+          matInput
+          required
+          type="datetime-local"
+          [(ngModel)]="blockForm.ends_at"
+          name="blockEndsAt"
+        />
+      </mat-form-field>
+      <mat-checkbox [(ngModel)]="blockForm.repeats_weekly" name="blockRepeats"
+        >Repeat weekly</mat-checkbox
+      >
+    </div>
+    <button mat-flat-button color="primary">Create block</button>
+    <mat-list>
+      @for (block of store.availabilityBlocks(); track block.id) {
+        <mat-list-item>{{ block.title }} · {{ block.professional_name || 'All' }}</mat-list-item>
+      }
+    </mat-list>
+  </form>
+</section>
